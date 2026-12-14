@@ -1,6 +1,10 @@
 # MediMonitor — suivi des constantes vitales
 
-Application web de suivi de patients : les soignants voient les constantes vitales de chaque patient, reçoivent des alertes quand une valeur sort des limites et suivent l'évolution dans le temps.
+Prototype web de suivi de constantes vitales. Il réunit, au même endroit, les mesures d’un patient, leur évolution et les alertes à examiner.
+
+**Le parcours en une minute :** ouvrir un dossier fictif → ajouter une mesure → suivre son évolution → examiner une alerte dans le tableau de bord.
+
+> Projet de démonstration, pas un outil de décision médicale. Utiliser uniquement des données fictives pour les essais et les captures.
 
 ![Tableau de bord](public/dashboard.png)
 
@@ -31,6 +35,12 @@ Variables d'environnement (`.env.local`) :
 MONGODB_URI=
 JWT_SECRET=
 ```
+
+## Comment ça fonctionne
+
+Le tableau de bord Next.js lit les dossiers, les mesures et les alertes depuis les routes API de l’application. La route des mesures enregistre les données dans MongoDB et peut créer une alerte lorsqu’une mesure sort d’un seuil configuré. L’historique est ensuite affiché sous forme de graphiques.
+
+Pour examiner le code, commencer par [le tableau de bord](pages/dashboard.js), [l’API des mesures](pages/api/measurements/index.js) et [l’API des alertes](pages/api/alerts/index.js).
 
 ## API
 
